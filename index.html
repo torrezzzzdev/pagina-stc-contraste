@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio STC Contraste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE serio y sobrio, para compartir pantalla con un cliente
+   IDEA la pantalla de una sala de edición: fondo negro, luz líquida naranja que gira a azul (la firma visual de STC)
+   PICTURE el reel vertical reproduciéndose dentro de un marco de teléfono, con la luz detrás
+   COLOUR negro #07080a, tinta #f2efe9, naranja #ff6a1a, azul #2f7bff; versión clara blanca
+   TYPE Newsreader itálica para títulos + Inter para texto
+   LAYOUT laptop: título y datos a la izquierda, teléfono a la derecha; teléfono: apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07080a);--ink:light-dark(#0d0e11,#f2efe9);--mut:light-dark(#5b5e66,#a3a5ab);--line:light-dark(#e3e4e8,#1f2126);--card:light-dark(#f5f5f7,#0f1114);--or:#ff6a1a;--bl:#2f7bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px);font-style:italic}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:24px}
+p{margin:0}
+.lead{font-size:18px;color:var(--mut);max-width:58ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px);max-width:none}
+nav b{font-family:Newsreader,serif;font-style:italic;font-size:22px;font-weight:500;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;overflow:hidden;background:#07080a;color:#f2efe9}
+.glow{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 78% 40%,rgba(255,106,26,.55),transparent 70%),radial-gradient(30% 30% at 92% 75%,rgba(47,123,255,.45),transparent 70%);filter:blur(30px);pointer-events:none}
+.hg{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .lead{color:#b9bbc1;margin-top:22px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;border-top:1px solid #2a2c31;padding-top:22px}
+.kpis div{font-size:14px;color:#a3a5ab}
+.kpis strong{display:block;font-family:Newsreader,serif;font-size:clamp(34px,4vw,48px);font-weight:500;color:#fff;line-height:1}
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/19.5;border-radius:42px;padding:10px;background:linear-gradient(160deg,#2a2c31,#0c0d10);box-shadow:0 0 0 1px #3a3d44 inset,0 30px 80px rgba(0,0,0,.6)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:34px;background:#000}
+.cap{font-size:13px;color:#8d9097;text-align:center;margin-top:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.sec-h{display:grid;gap:14px;margin-bottom:36px;max-width:760px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.svc div{padding:26px 26px 30px;border-bottom:1px solid var(--line)}
+.svc div+div{border-left:1px solid var(--line)}
+.svc div:first-child{padding-left:0}
+.svc p{color:var(--mut);margin-top:10px}
+.svc ul{margin:12px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+.dark{background:#07080a;color:#f2efe9}
+.dark .lead{color:#a3a5ab}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.flow{list-style:none;margin:0;padding:0;position:relative}
+.flow:before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--or),var(--bl))}
+.flow li{position:relative;padding:0 0 22px 48px}
+.flow li:before{content:"";position:absolute;left:8px;top:6px;width:16px;height:16px;border-radius:50%;background:#07080a;border:2px solid var(--c,var(--or))}
+.flow b{display:block;font-size:16px}
+.flow span{color:#a3a5ab;font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.stack span{border:1px solid #2a2c31;border-radius:99px;padding:6px 14px;font-size:14px;color:#d6d7db}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.feat figure{margin:0}
+.feat video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#000}
+.feat figcaption{font-size:14px;margin-top:8px;color:var(--mut)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.vids figure{margin:0}
+.vids img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#111}
+.vids figcaption{font-size:13px;line-height:1.35;margin-top:7px}
+.vids small{display:block;color:var(--mut);font-size:13px}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filt button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filt button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.proj{border:1px dashed var(--line);border-radius:18px;padding:28px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px}
+.steps b{display:block;font-family:Newsreader,serif;font-size:22px;font-weight:500;margin-bottom:6px;color:var(--ink)}
+.steps p{color:var(--mut);font-size:15px}
+footer{border-top:1px solid #1f2126}
+footer .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.mock{background:#111317;border:1px solid #2a2c31;border-radius:18px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bar{display:flex;gap:6px;align-items:center;font-size:13px;color:#a3a5ab;margin-bottom:14px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#2f3238}
+.bar span{margin-left:8px}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.day{background:#0b0c0f;border-radius:10px;padding:10px;min-height:190px;display:flex;flex-direction:column;gap:8px}
+.day b{font-size:13px;color:#a3a5ab;font-weight:600}
+.ap{font-style:normal;font-size:12px;line-height:1.3;padding:8px;border-radius:8px;background:rgba(255,106,26,.16);border-left:3px solid var(--or);color:#f2efe9}
+.ap.b{background:rgba(47,123,255,.16);border-left-color:var(--bl)}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.pc{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.shot{aspect-ratio:16/10;display:grid;place-items:center;color:var(--mut);font-size:14px;border-bottom:1px dashed var(--line);background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 50%,transparent) 14px 15px)}
+.shot.ph{background:linear-gradient(160deg,#2e5a78,#c24a35);overflow:hidden;padding-top:24px;place-items:start center}
+.shot.ph img{width:46%;border-radius:18px 18px 0 0;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.pt a{color:var(--or);font-weight:600}
+.pc.wide{grid-column:1/-1}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px;background:#0f1d2e}
+.shots figure{margin:0}
+.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:8px;background:#fff}
+.shots figcaption{font-size:13px;color:#c9d3df;margin-top:6px}
+.fl2{margin:6px 0 4px;padding-left:20px;display:grid;gap:6px;color:var(--mut)}
+.fl2 b{color:var(--ink);font-weight:600}
+.pt{padding:24px 26px 28px;display:grid;gap:8px}
+.pt .tag{color:var(--or);font-weight:600;font-size:15px}
+.pt p:last-child{color:var(--mut)}
+.inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.inc li{padding:22px 22px 24px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.inc b{font-size:17px}
+.inc span{color:var(--mut);font-size:15px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+.faq summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.faq p{color:var(--mut);margin-top:8px}
+.wa{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:#25d366;color:#06240f;font-weight:700;text-decoration:none;font-size:18px;white-space:nowrap}
+nav a.navwa{color:#06240f;background:#25d366;padding:6px 14px;border-radius:99px;font-weight:600}
+@media(max-width:760px){.inc,.faq{grid-template-columns:minmax(0,1fr)}}
+.prs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pr{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:12px}
+.pr h3{font-size:22px}
+.pr>p{color:var(--mut);font-size:15px;flex:1}
+.pp strong{display:block;font-family:Newsreader,serif;font-size:42px;font-weight:500;line-height:1.05;color:var(--or)}
+.pp small{color:var(--mut);font-size:13px}
+.pr dl{margin:0;display:grid;gap:2px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.pr dt{color:var(--mut)}
+.pr dd{margin:0 0 6px;font-weight:600}
+@media(max-width:1000px){.prs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.prs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr)}.svc div,.svc div+div{border-left:0;padding-left:0}}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hg,.grid2,.case{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.svc div,.svc div+div{border-left:0;padding-left:0}.projs{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{font-size:14px}.kpis{gap:10px}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>STC Contraste</b><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#proceso">Cómo trabajamos</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a><a class="navwa" href="https://wa.me/525521929791">WhatsApp</a></div></nav>
+
+<header class="hero band">
+ <div class="glow"></div>
+ <div class="in hg">
+  <div>
+   <h1>Tecnología hecha a la medida de tu negocio.</h1>
+   <p class="lead">STC Contraste desarrolla páginas web, software, sistemas y automatizaciones para negocios. Todo lo construimos con código propio, a la medida de cómo opera cada cliente.</p>
+  </div>
+  <div class="mock">
+   <div class="bar"><i></i><i></i><i></i><span>DentalFlow · Dashboard</span></div>
+   <img src="df_dash.jpg" alt="Dashboard de DentalFlow con citas pendientes, confirmadas y calendario" style="border-radius:8px;width:100%">
+   <p class="cap">DentalFlow, con datos de demostración. Lo mostramos funcionando en vivo.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="proyectos">
+ <div class="in">
+  <div class="sec-h"><h2>Proyectos</h2><p class="lead">Sistemas reales, hechos por nosotros.</p></div>
+  <div class="projs">
+   <article class="pc wide"><div class="shots"><figure><img src="df_paciente.jpg" alt=""><figcaption>Página del paciente</figcaption></figure><figure><img src="df_dash.jpg" alt=""><figcaption>Dashboard</figcaption></figure><figure><img src="df_citas.jpg" alt=""><figcaption>Citas</figcaption></figure></div><div class="pt"><h3>DentalFlow</h3><p class="tag">Sistema de citas para consultorio dental</p><ul class="fl2"><li><b>Página del paciente:</b> dirección con botón “Cómo llegar” a Google Maps, contacto, horarios y servicios con precio y duración. El paciente reserva sin crear cuenta: elige servicio, fecha y horario, deja su nombre y WhatsApp y recibe un folio.</li><li><b>Horarios inteligentes:</b> solo se ofrecen horarios libres, respetando descansos y días cerrados o bloqueados. Si dos personas eligen el mismo horario, la segunda recibe un aviso.</li><li><b>Panel del consultorio (con login):</b> dashboard con citas de hoy, pendientes, confirmadas, pacientes, calendario y actividad reciente. Citas con filtros por estado y fecha para confirmar, cancelar, reprogramar o marcar como completada o no asistió.</li><li><b>Pacientes, servicios, horarios y configuración</b> se editan desde sus propias pantallas.</li><li><b>Integración con WhatsApp:</b> cada acción genera su mensaje y queda registrado. Hoy está en modo prueba.</li><li><b>Varios consultorios:</b> cada uno ve solo sus propios datos.</li></ul><p>Lo mostramos funcionando en vivo durante la reunión, en nuestra computadora y en la tuya. Las capturas usan datos de demostración.</p></div></article>
+   <article class="pc"><div class="shot ph"><img src="lupita.jpg" alt="Menú digital de Lupita Restaurante en un celular"></div><div class="pt"><h3>Lupita Menú</h3><p class="tag">Menú digital para Lupita Restaurante</p><p>Menú por categorías, aviso de abierto o cerrado según el horario, botón para llegar al local y pedido por WhatsApp: el cliente toca + en cada platillo y arma su pedido. <a href="https://torrezzzzdev.github.io/factor-digital/lupita/">Ver en vivo</a></p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="nosotros">
+ <div class="in grid2">
+  <div class="sec-h" style="margin:0"><h2>Quiénes somos</h2></div>
+  <div style="display:grid;gap:16px">
+   <p class="lead" style="color:var(--ink)">STC Contraste nace de un estudiante de Ingeniería en Sistemas que está construyendo una empresa digital desde cero.</p>
+   <p class="lead">Trabajamos con dueños de negocio que quieren dejar de perder clientes por procesos manuales, una presencia en línea débil o herramientas que no se adaptan a ellos. Nuestra forma de trabajar: entender el problema, explicarlo claro y construir la solución con código propio.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="servicios" style="padding-top:0">
+ <div class="in">
+  <div class="sec-h"><h2>Servicios</h2><p class="lead">Soluciones concretas, sin paquetes inflados.</p></div>
+  <div class="svc">
+   <div><h3>Páginas web</h3><p>Sitios rápidos, adaptados al celular y listos para aparecer en Google.</p><ul><li>Página de negocio y landing pages</li><li>Menús digitales con pedido por WhatsApp</li><li>Certificado de seguridad (HTTPS) y velocidad optimizada</li></ul></div>
+   <div><h3>Software a la medida</h3><p>Herramientas internas hechas para cómo opera tu negocio.</p><ul><li>Sistemas de pedidos, inventario y citas</li><li>Paneles de control y reportes</li><li>Catálogos y tiendas en línea</li></ul></div>
+   <div><h3>Automatizaciones</h3><p>Que las tareas repetitivas se hagan solas.</p><ul><li>Respuestas automáticas y catálogo en WhatsApp Business</li><li>Recordatorios de cita a clientes</li><li>Flujos entre formularios, hojas de cálculo y correo</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="proceso" style="padding-top:0">
+ <div class="in">
+  <div class="sec-h"><h2>Cómo trabajamos</h2><p class="lead">Un proceso claro, con avances que puedes ver en cada etapa.</p></div>
+  <div class="steps">
+   <div><b>1. Diagnóstico</b><p>Platicamos de tu negocio y detectamos dónde se pierde tiempo o clientes.</p></div>
+   <div><b>2. Propuesta</b><p>Alcance, tiempos y costo por escrito, sin letras chiquitas.</p></div>
+   <div><b>3. Desarrollo</b><p>Construimos y te mostramos avances funcionales, no solo diseños.</p></div>
+   <div><b>4. Entrega y soporte</b><p>Te enseñamos a usarlo y damos seguimiento después de lanzar.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="incluye" style="padding-top:0">
+ <div class="in">
+  <div class="sec-h"><h2>Qué incluye trabajar con nosotros</h2></div>
+  <ul class="inc">
+   <li><b>Diagnóstico de tu negocio</b><span>Nos cuentas cómo trabajas y detectamos qué conviene automatizar.</span></li>
+   <li><b>Propuesta por escrito</b><span>Alcance, tiempo de entrega y precio cerrado antes de empezar.</span></li>
+   <li><b>Diseño para celular</b><span>Pensado para que tus clientes lo usen desde su teléfono.</span></li>
+   <li><b>Desarrollo a la medida</b><span>Código propio, adaptado a tu forma de trabajar.</span></li>
+   <li><b>Avances que puedes probar</b><span>Ves el sistema funcionando mientras lo construimos.</span></li>
+   <li><b>Capacitación y acompañamiento</b><span>Te enseñamos a usarlo y te seguimos apoyando después de lanzar.</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="precios" style="padding-top:0">
+ <div class="in">
+  <div class="sec-h"><h2>Paquetes y precios</h2><p class="lead">Precios de arranque. El precio final va cerrado y por escrito en tu propuesta.</p></div>
+  <div class="prs"><article class="pr"><h3>Menú digital</h3><p>Como Lupita Menú: menú por categorías, horarios, ubicación y pedido por WhatsApp.</p><div class="pp"><small>Desde</small><strong>$3,500</strong><small>MXN, pago único</small></div><dl><dt>Entrega aprox.</dt><dd>1 semana</dd><dt>Mensualidad</dt><dd>$300 a $500 al mes</dd></dl></article><article class="pr"><h3>Página web de negocio</h3><p>Tu negocio en Google, con servicios, horarios, ubicación y contacto.</p><div class="pp"><small>Desde</small><strong>$7,000</strong><small>MXN, pago único</small></div><dl><dt>Entrega aprox.</dt><dd>1 a 2 semanas</dd><dt>Mensualidad</dt><dd>$300 a $500 al mes</dd></dl></article><article class="pr"><h3>Automatización de WhatsApp</h3><p>Respuestas rápidas y recordatorios automáticos para tus clientes.</p><div class="pp"><small>Desde</small><strong>$8,000</strong><small>MXN, pago único</small></div><dl><dt>Entrega aprox.</dt><dd>1 a 3 semanas</dd><dt>Mensualidad</dt><dd>$800 a $1,500 al mes + mensajes de Meta</dd></dl></article><article class="pr"><h3>Sistema de citas</h3><p>Como DentalFlow: reserva en línea, panel del negocio y control de citas.</p><div class="pp"><small>Desde</small><strong>$15,000</strong><small>MXN, pago único</small></div><dl><dt>Entrega aprox.</dt><dd>3 a 5 semanas</dd><dt>Mensualidad</dt><dd>$1,000 a $2,000 al mes</dd></dl></article></div>
+  <p class="note">La mensualidad incluye hosting, soporte y cambios menores. Los mensajes de WhatsApp por la API oficial de Meta tienen un costo aparte, según el uso.</p>
+ </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+ <div class="in">
+  <div class="sec-h"><h2>Preguntas frecuentes</h2></div>
+  <div class="faq">
+   <details open><summary>¿Cuánto cuesta?</summary><p>Los paquetes empiezan desde $3,500 MXN. Después de platicar te enviamos una propuesta con precio cerrado, sin costos sorpresa.</p></details>
+   <details><summary>¿Cuánto tarda?</summary><p>De 1 a 5 semanas aproximadamente, según el proyecto. La fecha de entrega va por escrito en la propuesta.</p></details>
+   <details><summary>¿Necesito saber de tecnología?</summary><p>No. Nosotros nos encargamos de la parte técnica y te enseñamos a usarlo.</p></details>
+   <details><summary>¿Funciona en celular?</summary><p>Sí. Todo lo diseñamos primero para celular.</p></details>
+   <details><summary>¿Puedo cambiar mis datos después?</summary><p>Sí. En sistemas como DentalFlow, horarios, servicios y datos del negocio se editan desde tu propio panel.</p></details>
+   <details><summary>¿Qué incluye la mensualidad?</summary><p>Hosting (que tu sistema esté en línea), soporte y cambios menores.</p></details>
+   <details><summary>¿Qué pasa después de la entrega?</summary><p>Te capacitamos y te acompañamos para resolver dudas y hacer ajustes.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer class="band dark" id="contacto">
+ <div class="in">
+  <div><h2 style="font-style:italic">¿Cómo funciona hoy tu negocio?</h2><p class="lead" style="margin-top:12px">Cuéntanos y te decimos cómo lo resolvemos.</p></div>
+  <a class="wa" href="https://wa.me/525521929791">WhatsApp 55 2192 9791</a>
+ </div>
+</footer>
+
+</body>
+</html>
